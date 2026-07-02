@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { font-family:'Inter',sans-serif; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  .tw-display { font-family:'Sora',sans-serif; }
+  .tw-phone ::-webkit-scrollbar{ width:0; height:0; }
+  @keyframes mPing { 0%{ transform:scale(1); opacity:.65;} 80%,100%{ transform:scale(2.6); opacity:0;} }
+  @keyframes mPulseRed { 0%{ box-shadow:0 0 0 0 rgba(239,68,68,0.5);} 70%{ box-shadow:0 0 0 30px rgba(239,68,68,0);} 100%{ box-shadow:0 0 0 0 rgba(239,68,68,0);} }
+  @keyframes mFade { from{opacity:0; transform:translateY(12px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes mDash { to{ stroke-dashoffset:-1000; } }
+  .m-screen{ animation:mFade .4s cubic-bezier(0.16,1,0.3,1); }
+  .m-tap:active{ transform:scale(0.96); }
+  .m-tab{ transition:color .18s; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:#181c22; display:flex; align-items:center; justify-content:center; padding:24px; font-family:'Inter',sans-serif;">
+  <div class="tw-phone" style="width:390px; height:844px; border-radius:46px; background:#000; padding:11px; box-shadow:0 40px 90px rgba(0,0,0,0.55), 0 0 0 2px #2a2f37; position:relative; flex-shrink:0;">
+    <div style="position:absolute; top:0; left:50%; transform:translateX(-50%); width:128px; height:30px; background:#000; border-radius:0 0 18px 18px; z-index:200;"></div>
+    <div style="width:100%; height:100%; border-radius:36px; overflow:hidden; background:#0a0e14; position:relative; display:flex; flex-direction:column;">
+
+      <!-- status bar -->
+      <div style="height:52px; flex-shrink:0; display:flex; align-items:flex-end; justify-content:space-between; padding:0 28px 7px; color:#fff; z-index:100; position:relative;">
+        <span class="tw-display" style="font-size:14px; font-weight:700;">9:41</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><rect x="0" y="7" width="3" height="5" rx="1"></rect><rect x="4.5" y="4.5" width="3" height="7.5" rx="1"></rect><rect x="9" y="2" width="3" height="10" rx="1"></rect><rect x="13.5" y="0" width="3" height="12" rx="1"></rect></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.5c2.3 0 4.4.9 6 2.4l-1.4 1.4A6.6 6.6 0 0 0 8.5 4.5c-1.8 0-3.4.7-4.6 1.8L2.5 4.9A8.6 8.6 0 0 1 8.5 2.5z" opacity="0.9"></path><circle cx="8.5" cy="9.5" r="1.8"></circle></svg>
+          <div style="width:24px; height:12px; border:1.5px solid rgba(255,255,255,0.6); border-radius:3px; padding:1.5px; display:flex;"><div style="flex:1; background:#fff; border-radius:1px;"></div></div>
+        </div>
+      </div>
+
+      <!-- ===== SPLASH ===== -->
+      <sc-if value="{{ isSplash }}" hint-placeholder-val="{{ true }}">
+      <div class="m-screen m-tap" onClick="{{ goOnboarding }}" style="flex:1; position:relative; cursor:pointer; overflow:hidden;">
+        <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 35%, #16304f 0%, #0b1320 55%, #0a0e14 100%);"></div>
+        <svg viewBox="0 0 390 800" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%; opacity:.4;">
+          <path d="M-20 640 L90 440 L170 520 L250 370 L330 480 L420 410 L440 800 L-20 800 Z" fill="rgba(18,38,66,0.7)" stroke="rgba(120,170,230,0.3)" stroke-width="1.4"></path>
+          <path d="M-20 700 L80 560 L180 640 L280 500 L380 600 L440 540 L440 800 L-20 800 Z" fill="rgba(11,24,43,0.9)" stroke="rgba(120,170,230,0.22)" stroke-width="1.2"></path>
+        </svg>
+        <div style="position:relative; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;">
+          <div style="width:78px; height:78px; border-radius:22px; background:linear-gradient(135deg,#388eff,#1e5fd0); display:flex; align-items:center; justify-content:center; box-shadow:0 16px 40px rgba(56,142,255,0.4);">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="m3 20 6-11 4 6 2-3 6 8z"></path></svg>
+          </div>
+          <span class="tw-display" style="color:#fff; font-weight:800; font-size:28px; letter-spacing:-0.02em;">TrekWatch <span style="color:#5fa0ff;">Pro</span></span>
+          <span style="color:#8a97ab; font-size:13px;">AI-Powered Trekker Safety</span>
+          <div style="position:absolute; bottom:44px; display:flex; align-items:center; gap:9px;">
+            <span style="width:18px; height:18px; border:2.5px solid #2a3645; border-top-color:#5fa0ff; border-radius:50%; display:inline-block;"></span>
+            <span style="color:#5b6678; font-size:12px;">Tap to continue</span>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===== ONBOARDING ===== -->
+      <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+      <div class="m-screen" style="flex:1; position:relative; overflow:hidden; display:flex; flex-direction:column;">
+        <div style="position:absolute; inset:0; background:radial-gradient(120% 70% at 50% 20%, #16304f 0%, #0b1320 60%, #0a0e14 100%);"></div>
+        <div style="position:relative; flex:1; display:flex; flex-direction:column; padding:20px 28px 30px;">
+          <div style="display:flex; justify-content:flex-end;">
+            <span class="m-tap" onClick="{{ onbSkip }}" style="color:#8a97ab; font-size:14px; font-weight:600; cursor:pointer;">Skip</span>
+          </div>
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:22px;">
+            <div style="width:120px; height:120px; border-radius:34px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; padding:32px;">{{ onbIcon }}</div>
+            <h1 class="tw-display" style="color:#fff; font-size:27px; font-weight:800; margin:0; letter-spacing:-0.02em;">{{ onbCurrent.title }}</h1>
+            <p style="color:#9fb0c6; font-size:15px; line-height:1.6; margin:0; max-width:300px;">{{ onbCurrent.text }}</p>
+          </div>
+          <div style="display:flex; justify-content:center; gap:7px; margin-bottom:24px;">
+            <sc-for list="{{ onbDots }}" as="d" hint-placeholder-count="3">
+            <span style="width:{{ d.w }}; height:7px; border-radius:999px; background:{{ d.bg }}; transition:all .25s;"></span>
+            </sc-for>
+          </div>
+          <button class="m-tap" onClick="{{ onbNext }}" style="width:100%; background:linear-gradient(135deg,#388eff,#1f63d6); color:#fff; border:none; border-radius:15px; padding:16px; font-size:16px; font-weight:700; cursor:pointer; transition:transform .15s;">Continue</button>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===== LOGIN ===== -->
+      <sc-if value="{{ isLogin }}" hint-placeholder-val="{{ false }}">
+      <div class="m-screen" style="flex:1; overflow-y:auto; position:relative;">
+        <div style="position:absolute; inset:0; background:radial-gradient(120% 80% at 50% 0%, #16304f 0%, #0b1320 55%, #0a0e14 100%);"></div>
+        <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%; opacity:.45;">
+          <g fill="none" stroke="rgba(95,160,255,0.22)" stroke-width="1">
+            <path d="M-20 560 Q120 500 240 550 T420 520"></path>
+            <path d="M-20 600 Q120 540 240 590 T420 560"></path>
+            <path d="M-20 640 Q120 580 240 630 T420 600"></path>
+          </g>
+          <path d="M-20 700 L90 500 L170 580 L250 430 L330 540 L420 470 L440 700 Z" fill="rgba(18,38,66,0.7)" stroke="rgba(120,170,230,0.3)" stroke-width="1.4"></path>
+          <path d="M-20 740 L80 600 L180 680 L280 540 L380 640 L440 580 L440 740 Z" fill="rgba(11,24,43,0.85)" stroke="rgba(120,170,230,0.22)" stroke-width="1.2"></path>
+        </svg>
+        <div style="position:relative; padding:38px 28px; min-height:100%; display:flex; flex-direction:column;">
+          <div style="display:flex; align-items:center; gap:11px; margin-bottom:auto;">
+            <div style="width:42px; height:42px; border-radius:13px; background:linear-gradient(135deg,#388eff,#1e5fd0); display:flex; align-items:center; justify-content:center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="m3 20 6-11 4 6 2-3 6 8z"></path></svg>
+            </div>
+            <span class="tw-display" style="color:#fff; font-weight:700; font-size:21px; letter-spacing:-0.02em;">TrekWatch <span style="color:#5fa0ff;">Pro</span></span>
+          </div>
+          <div style="margin:120px 0 26px;">
+            <h1 class="tw-display" style="color:#fff; font-size:34px; font-weight:800; line-height:1.1; margin:0 0 12px; letter-spacing:-0.02em;">Trek smarter.<br>Stay protected.</h1>
+            <p style="color:#9fb0c6; font-size:15px; line-height:1.55; margin:0;">AI risk prediction, live tracking and one-tap rescue — built for the mountains.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <button class="m-tap" onClick="{{ login }}" style="width:100%; background:linear-gradient(135deg,#388eff,#1f63d6); color:#fff; border:none; border-radius:15px; padding:16px; font-size:16px; font-weight:700; cursor:pointer; transition:transform .15s;">Sign In with Email</button>
+            <button class="m-tap" onClick="{{ login }}" style="width:100%; background:#fff; color:#111827; border:none; border-radius:15px; padding:15px; font-size:15px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:transform .15s;">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"></path><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"></path><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"></path><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"></path></svg>
+              Continue with Google
+            </button>
+            <button class="m-tap" onClick="{{ login }}" style="width:100%; background:rgba(255,255,255,0.08); color:#fff; border:1px solid rgba(255,255,255,0.18); border-radius:15px; padding:15px; font-size:15px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:transform .15s;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M17.05 12.04c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.89-1.74.03-3.35 1.01-4.25 2.57-1.81 3.15-.46 7.81 1.3 10.37.86 1.25 1.88 2.66 3.22 2.61 1.29-.05 1.78-.84 3.34-.84 1.56 0 2 .84 3.37.81 1.39-.02 2.27-1.28 3.12-2.54.98-1.46 1.39-2.87 1.41-2.94-.03-.01-2.71-1.04-2.74-4.11M14.53 4.6c.71-.86 1.19-2.06 1.06-3.25-1.02.04-2.26.68-3 1.54-.66.76-1.24 1.97-1.08 3.14 1.14.09 2.3-.58 3.02-1.43"></path></svg>
+              Continue with Apple
+            </button>
+          </div>
+          <p style="text-align:center; color:#8a97ab; font-size:13px; margin:22px 0 8px;">New here? <span class="m-tap" onClick="{{ goRegister }}" style="color:#5fa0ff; font-weight:600; cursor:pointer;">Create account</span></p>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===== REGISTER ===== -->
+      <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}">
+      <div class="m-screen" style="flex:1; overflow-y:auto; background:#0a0e14;">
+        <div style="padding:8px 24px 28px;">
+          <div class="m-tap" onClick="{{ goLogin }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:18px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Back
+          </div>
+          <h1 class="tw-display" style="color:#fff; font-size:26px; font-weight:800; margin:0 0 6px; letter-spacing:-0.02em;">Create account</h1>
+          <p style="color:#8a97ab; font-size:14px; margin:0 0 22px;">Join thousands of trekkers staying safe.</p>
+          <div style="display:flex; flex-direction:column; gap:13px;">
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Full name</label><input value="Aarav Mehta" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Email</label><input value="aarav@trekwatch.in" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+            <div style="display:flex; gap:11px;">
+              <div style="flex:1;"><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Phone</label><input value="+91 98220 14502" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+              <div style="width:96px;"><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Blood</label><input value="O+" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+            </div>
+            <div><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Password</label><input type="password" value="trekwatch123" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+            <div style="background:#0c1622; border:1px solid #1d3a5c; border-radius:12px; padding:12px; display:flex; gap:9px; align-items:center;">
+              <span style="width:18px; height:18px; flex-shrink:0;">{{ icShield }}</span>
+              <span style="font-size:12px; color:#9fc6ff;">Secured with Firebase Auth · JWT sessions</span>
+            </div>
+            <button class="m-tap" onClick="{{ login }}" style="width:100%; background:linear-gradient(135deg,#388eff,#1f63d6); color:#fff; border:none; border-radius:15px; padding:16px; font-size:16px; font-weight:700; cursor:pointer; margin-top:4px; transition:transform .15s;">Create Account</button>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ===== APP ===== -->
+      <sc-if value="{{ inApp }}" hint-placeholder-val="{{ false }}">
+      <div style="flex:1; display:flex; flex-direction:column; min-height:0;">
+        <div style="flex:1; overflow-y:auto; padding-bottom:14px;">
+
+          <!-- HOME -->
+          <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:22px;">
+              <div>
+                <p style="color:#7c8799; font-size:13px; margin:0;">Good morning,</p>
+                <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:2px 0 0; letter-spacing:-0.02em;">Aarav 👋</h1>
+              </div>
+              <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#2b6,#194); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px;">AM</div>
+            </div>
+
+            <!-- active trek hero -->
+            <div class="m-tap" onClick="{{ goMap }}" style="background:linear-gradient(135deg,#0e2742,#0c1422); border:1px solid #1d3a5c; border-radius:22px; padding:20px; position:relative; overflow:hidden; margin-bottom:16px; cursor:pointer; transition:transform .15s;">
+              <div style="position:absolute; right:-30px; top:-30px; width:170px; height:170px; background:radial-gradient(circle, rgba(56,142,255,0.2), transparent 70%);"></div>
+              <div style="display:flex; align-items:center; gap:7px; margin-bottom:8px;">
+                <span style="width:7px; height:7px; border-radius:50%; background:#34d36b;"></span>
+                <span style="font-size:11px; font-weight:700; letter-spacing:0.08em; color:#7fe0a0;">ACTIVE TREK · DAY 3</span>
+              </div>
+              <h2 class="tw-display" style="color:#fff; font-size:21px; font-weight:700; margin:0 0 14px;">Hampta Pass Crossing</h2>
+              <div style="display:flex; gap:22px;">
+                <div><p style="font-size:11px; color:#7c8799; margin:0;">ALTITUDE</p><p class="tw-display" style="color:#fff; font-size:17px; font-weight:700; margin:2px 0 0;">3,810 m</p></div>
+                <div><p style="font-size:11px; color:#7c8799; margin:0;">DISTANCE</p><p class="tw-display" style="color:#fff; font-size:17px; font-weight:700; margin:2px 0 0;">16/26 km</p></div>
+                <div><p style="font-size:11px; color:#7c8799; margin:0;">PACE</p><p class="tw-display" style="color:#fff; font-size:17px; font-weight:700; margin:2px 0 0;">2.4 km/h</p></div>
+              </div>
+              <div style="margin-top:14px; height:7px; background:#10202f; border-radius:999px; overflow:hidden;">
+                <div style="width:61%; height:100%; background:linear-gradient(90deg,#388eff,#5fa0ff); border-radius:999px;"></div>
+              </div>
+            </div>
+
+            <!-- AI risk + weather row -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
+              <div class="m-tap" onClick="{{ goWeather }}" style="background:#0d131d; border:1px solid #1a2533; border-radius:18px; padding:16px; cursor:pointer; transition:transform .15s;">
+                <div style="display:flex; align-items:center; gap:7px; margin-bottom:10px;">
+                  <span style="display:flex; width:18px; height:18px;">{{ icSun }}</span>
+                  <span style="font-size:12px; color:#7c8799;">Weather</span>
+                </div>
+                <p class="tw-display" style="color:#fff; font-size:26px; font-weight:800; margin:0;">-4°C</p>
+                <p style="font-size:12px; color:#8a97ab; margin:3px 0 0;">Partly cloudy · 42km/h</p>
+              </div>
+              <div class="m-tap" onClick="{{ goAi }}" style="background:linear-gradient(135deg,rgba(245,158,11,0.14),rgba(245,158,11,0.04)); border:1px solid rgba(245,158,11,0.3); border-radius:18px; padding:16px; cursor:pointer; transition:transform .15s;">
+                <div style="display:flex; align-items:center; gap:7px; margin-bottom:10px;">
+                  <span style="display:flex; width:18px; height:18px;">{{ icCpu }}</span>
+                  <span style="font-size:12px; color:#f5b53f;">AI Risk</span>
+                </div>
+                <p class="tw-display" style="color:#f5b53f; font-size:22px; font-weight:800; margin:0;">Medium</p>
+                <p style="font-size:12px; color:#caa15a; margin:3px 0 0;">Wind + altitude flagged</p>
+              </div>
+            </div>
+
+            <!-- safety score bar -->
+            <div style="background:#0d131d; border:1px solid #1a2533; border-radius:18px; padding:18px; margin-bottom:16px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                <span class="tw-display" style="color:#fff; font-size:15px; font-weight:700;">Safety Score</span>
+                <span class="tw-display" style="color:#f5b53f; font-size:18px; font-weight:800;">76<span style="color:#5b6678; font-size:13px; font-weight:600;">/100</span></span>
+              </div>
+              <div style="height:9px; background:#16202e; border-radius:999px; overflow:hidden; display:flex;">
+                <div style="width:76%; height:100%; background:linear-gradient(90deg,#22c55e,#f59e0b);"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:8px;">
+                <span style="font-size:11px; color:#6b7689;">Maintain group contact near pass</span>
+              </div>
+            </div>
+
+            <!-- quick actions -->
+            <p class="tw-display" style="color:#fff; font-size:15px; font-weight:700; margin:0 0 12px;">Quick Actions</p>
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px;">
+              <sc-for list="{{ quickActions }}" as="q" hint-placeholder-count="4">
+              <div class="m-tap" onClick="{{ q.go }}" style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:14px 8px; display:flex; flex-direction:column; align-items:center; gap:8px; cursor:pointer; transition:transform .15s;">
+                <span style="width:38px; height:38px; border-radius:12px; background:{{ q.bg }}; display:flex; align-items:center; justify-content:center; padding:9px;">{{ q.icon }}</span>
+                <span style="font-size:11px; color:#aeb9c9; font-weight:500;">{{ q.label }}</span>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- MAP / TRACKING -->
+          <sc-if value="{{ isMap }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen">
+            <div style="position:relative; height:430px; background:#0b141f; overflow:hidden;">
+              <svg viewBox="0 0 390 430" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%;">
+                <rect width="390" height="430" fill="#0b141f"></rect>
+                <g fill="none" stroke="rgba(80,120,170,0.16)" stroke-width="1">
+                  <path d="M0 90 Q100 60 200 100 T390 80"></path>
+                  <path d="M0 140 Q100 110 200 150 T390 130"></path>
+                  <path d="M0 220 Q120 190 240 230 T390 210"></path>
+                  <path d="M0 290 Q120 260 240 300 T390 280"></path>
+                  <path d="M0 360 Q120 330 240 370 T390 350"></path>
+                </g>
+                <g fill="none" stroke="rgba(80,150,110,0.2)" stroke-width="1">
+                  <circle cx="120" cy="200" r="32"></circle><circle cx="120" cy="200" r="56"></circle>
+                  <circle cx="300" cy="120" r="28"></circle><circle cx="300" cy="120" r="50"></circle>
+                </g>
+                <path d="M0 420 Q90 330 150 360 T280 250 L390 210" fill="none" stroke="rgba(56,142,255,0.4)" stroke-width="2.5"></path>
+                <path d="M70 370 L130 320 L200 280 L260 230 L320 190" fill="none" stroke="#388eff" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="9 7" style="animation:mDash 28s linear infinite;"></path>
+                <circle cx="70" cy="370" r="5.5" fill="#0b141f" stroke="#5fa0ff" stroke-width="3"></circle>
+                <circle cx="200" cy="280" r="5.5" fill="#0b141f" stroke="#5fa0ff" stroke-width="3"></circle>
+                <circle cx="320" cy="190" r="6.5" fill="#0b141f" stroke="#f59e0b" stroke-width="3"></circle>
+                <circle cx="200" cy="280" r="20" fill="rgba(56,142,255,0.25)" style="animation:mPing 2.4s ease-out infinite;"></circle>
+                <circle cx="200" cy="280" r="8.5" fill="#388eff" stroke="#fff" stroke-width="3"></circle>
+              </svg>
+              <div style="position:absolute; top:14px; left:16px; right:16px; display:flex; align-items:center; justify-content:space-between;">
+                <div style="background:rgba(10,17,25,0.92); border:1px solid #223047; border-radius:12px; padding:8px 13px;">
+                  <p style="font-size:10px; color:#6b7689; margin:0;">LIVE GPS</p>
+                  <p class="tw-display" style="color:#fff; font-size:13px; font-weight:700; margin:2px 0 0;">32.2421°N 77.3590°E</p>
+                </div>
+                <div style="background:rgba(34,211,107,0.16); border:1px solid #1d6b3a; border-radius:999px; padding:6px 12px; display:flex; align-items:center; gap:6px;">
+                  <span style="width:6px; height:6px; border-radius:50%; background:#34d36b;"></span>
+                  <span style="font-size:11px; font-weight:600; color:#7fe0a0;">Tracking</span>
+                </div>
+              </div>
+              <div style="position:absolute; left:142px; top:264px; background:rgba(56,142,255,0.95); border-radius:8px; padding:3px 9px; font-size:10px; font-weight:700; color:#fff;">You</div>
+            </div>
+            <!-- bottom sheet stats -->
+            <div style="background:#0a0e14; border-radius:24px 24px 0 0; margin-top:-22px; position:relative; padding:18px 20px;">
+              <div style="width:40px; height:4px; background:#2a3645; border-radius:999px; margin:0 auto 16px;"></div>
+              <h2 class="tw-display" style="color:#fff; font-size:18px; font-weight:700; margin:0 0 14px;">Hampta Pass · Live</h2>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px;">
+                <sc-for list="{{ trackStats }}" as="t" hint-placeholder-count="6">
+                <div style="background:#0d131d; border:1px solid #1a2533; border-radius:14px; padding:13px;">
+                  <p style="font-size:10px; color:#7c8799; margin:0;">{{ t.label }}</p>
+                  <p class="tw-display" style="color:#fff; font-size:16px; font-weight:700; margin:3px 0 0;">{{ t.value }}</p>
+                </div>
+                </sc-for>
+              </div>
+              <button class="m-tap" style="width:100%; background:#0f1620; border:1px solid #223047; color:#cdd8e8; border-radius:14px; padding:13px; font-size:14px; font-weight:600; cursor:pointer; transition:transform .15s;">Pause Tracking</button>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- WEATHER -->
+          <sc-if value="{{ isWeather }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <h1 class="tw-display" style="color:#fff; font-size:22px; font-weight:700; margin:0 0 4px;">Weather</h1>
+            <p style="color:#7c8799; font-size:13px; margin:0 0 18px;">Balu Ka Ghera · 3,610 m</p>
+            <div style="background:linear-gradient(135deg,#0e2742,#0b1320); border:1px solid #1d3a5c; border-radius:22px; padding:22px; margin-bottom:16px; display:flex; align-items:center; gap:18px; position:relative; overflow:hidden;">
+              <div style="position:absolute; right:-20px; top:-20px; width:140px; height:140px; background:radial-gradient(circle, rgba(56,142,255,0.18), transparent 70%);"></div>
+              <span style="width:64px; height:64px; display:flex;">{{ icSunBig }}</span>
+              <div>
+                <p class="tw-display" style="color:#fff; font-size:42px; font-weight:800; line-height:1; margin:0;">-4°C</p>
+                <p style="color:#cdd8e8; font-size:13px; margin:6px 0 0;">Feels like -9° · Partly cloudy</p>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:16px;">
+              <sc-for list="{{ wxMetrics }}" as="w" hint-placeholder-count="6">
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:14px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                  <span style="display:flex; width:16px; height:16px;">{{ w.icon }}</span>
+                  <span style="font-size:12px; color:#8a97ab;">{{ w.label }}</span>
+                </div>
+                <p class="tw-display" style="color:#fff; font-size:19px; font-weight:700; margin:0;">{{ w.value }}</p>
+              </div>
+              </sc-for>
+            </div>
+            <p class="tw-display" style="color:#fff; font-size:15px; font-weight:700; margin:0 0 12px;">Safety Alerts</p>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <sc-for list="{{ wxAlerts }}" as="a" hint-placeholder-count="2">
+              <div style="background:{{ a.bg }}; border:1px solid {{ a.border }}; border-radius:15px; padding:14px; display:flex; gap:12px;">
+                <span style="width:20px; height:20px; display:flex; flex-shrink:0; margin-top:1px;">{{ a.icon }}</span>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:3px;">
+                    <span style="font-size:13px; font-weight:700; color:{{ a.titleColor }};">{{ a.title }}</span>
+                    <span style="margin-left:auto; font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:{{ a.tagBg }}; color:{{ a.tagColor }};">{{ a.level }}</span>
+                  </div>
+                  <p style="font-size:12px; color:#aeb9c9; margin:0; line-height:1.5;">{{ a.text }}</p>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- SOS -->
+          <sc-if value="{{ isSos }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px; min-height:100%; background:{{ sosBg }}; transition:background .3s;">
+            <p style="text-align:center; font-size:12px; font-weight:700; letter-spacing:0.1em; color:{{ sosLabelColor }}; margin:6px 0 4px;">{{ sosStateLabel }}</p>
+            <h1 class="tw-display" style="text-align:center; color:#fff; font-size:20px; font-weight:700; margin:0 0 26px;">{{ sosHeadline }}</h1>
+            <div style="display:flex; justify-content:center; margin-bottom:26px;">
+              <button class="m-tap" onClick="{{ triggerSos }}" style="width:210px; height:210px; border-radius:50%; border:none; cursor:pointer; background:{{ sosBtnBg }}; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; animation:{{ sosAnim }}; transition:transform .15s;">
+                <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                <span class="tw-display" style="font-size:30px; font-weight:800; letter-spacing:0.05em;">{{ sosBtnText }}</span>
+              </button>
+            </div>
+            <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:14px 16px; margin-bottom:14px; display:flex; align-items:center; gap:10px;">
+              <span style="width:18px; height:18px; display:flex;">{{ icPin }}</span>
+              <div style="flex:1;"><p style="font-size:11px; color:#7c8799; margin:0;">CURRENT COORDINATES</p><p class="tw-display" style="color:#fff; font-size:14px; font-weight:700; margin:2px 0 0;">32.2421° N, 77.3590° E</p></div>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:14px;">
+                <span style="width:30px; height:30px; border-radius:9px; background:rgba(239,68,68,0.14); display:flex; align-items:center; justify-content:center; padding:7px; margin-bottom:9px;">{{ icHospital }}</span>
+                <p style="color:#fff; font-size:13px; font-weight:600; margin:0;">Mandi Civil Hospital</p>
+                <p style="font-size:11px; color:#7c8799; margin:3px 0 0;">22 km · helicopter rescue</p>
+              </div>
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:14px;">
+                <span style="width:30px; height:30px; border-radius:9px; background:rgba(56,142,255,0.14); display:flex; align-items:center; justify-content:center; padding:7px; margin-bottom:9px;">{{ icShield }}</span>
+                <p style="color:#fff; font-size:13px; font-weight:600; margin:0;">Manali Police Post</p>
+                <p style="font-size:11px; color:#7c8799; margin:3px 0 0;">28 km · +91 1902 250100</p>
+              </div>
+            </div>
+            <p style="text-align:center; font-size:12px; color:#8a97ab; margin:20px 0 0; line-height:1.5;">{{ sosHelp }}</p>
+          </div>
+          </sc-if>
+
+          <!-- PROFILE -->
+          <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div style="display:flex; flex-direction:column; align-items:center; text-align:center; margin-bottom:22px;">
+              <div style="width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,#2b6,#194); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:26px;">AM</div>
+              <h1 class="tw-display" style="color:#fff; font-size:20px; font-weight:700; margin:14px 0 2px;">Aarav Mehta</h1>
+              <p style="color:#8a97ab; font-size:13px; margin:0;">aarav@trekwatch.in</p>
+              <span style="margin-top:10px; font-size:11px; font-weight:700; padding:4px 13px; border-radius:999px; background:rgba(56,142,255,0.14); color:#7fb4ff;">Experienced · Trekker</span>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:18px;">
+              <div style="flex:1; background:#0d131d; border:1px solid #1a2533; border-radius:15px; padding:14px; text-align:center;"><p class="tw-display" style="color:#fff; font-size:20px; font-weight:700; margin:0;">18</p><p style="font-size:11px; color:#7c8799; margin:2px 0 0;">Treks</p></div>
+              <div style="flex:1; background:#0d131d; border:1px solid #1a2533; border-radius:15px; padding:14px; text-align:center;"><p class="tw-display" style="color:#fff; font-size:20px; font-weight:700; margin:0;">342</p><p style="font-size:11px; color:#7c8799; margin:2px 0 0;">km</p></div>
+              <div style="flex:1; background:#0d131d; border:1px solid #1a2533; border-radius:15px; padding:14px; text-align:center;"><p class="tw-display" style="color:#fff; font-size:20px; font-weight:700; margin:0;">O+</p><p style="font-size:11px; color:#7c8799; margin:2px 0 0;">Blood</p></div>
+            </div>
+            <div style="background:#0d131d; border:1px solid #1a2533; border-radius:18px; padding:6px 4px; margin-bottom:16px;">
+              <sc-for list="{{ profileRows }}" as="r" hint-placeholder-count="5">
+              <div class="m-tap" style="display:flex; align-items:center; gap:13px; padding:13px 14px; cursor:pointer;">
+                <span style="width:34px; height:34px; border-radius:10px; background:{{ r.bg }}; display:flex; align-items:center; justify-content:center; padding:8px;">{{ r.icon }}</span>
+                <span style="flex:1; color:#dbe6f5; font-size:14px; font-weight:500;">{{ r.label }}</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5b6678" stroke-width="2.5"><path d="m9 18 6-6-6-6"></path></svg>
+              </div>
+              </sc-for>
+            </div>
+            <button class="m-tap" onClick="{{ logout }}" style="width:100%; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fca5a5; border-radius:15px; padding:14px; font-size:14px; font-weight:600; cursor:pointer; transition:transform .15s;">Log Out</button>
+          </div>
+          </sc-if>
+
+          <!-- TREK CREATION -->
+          <sc-if value="{{ isTrekCreate }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div class="m-tap" onClick="{{ goHome }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Home
+            </div>
+            <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:0 0 18px;">Plan a New Trek</h1>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Trek name</label><input value="Roopkund Lake Trek" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+              <div><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Destination</label><input value="Uttarakhand · Mystery Lake" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+              <div style="display:flex; gap:11px;">
+                <div style="flex:1;"><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Start date</label><input value="18 Sep 2026" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+                <div style="flex:1;"><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">End date</label><input value="26 Sep 2026" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:9px;">Difficulty</label>
+                <div style="display:flex; gap:8px;">
+                  <sc-for list="{{ difficultyChips }}" as="c" hint-placeholder-count="4">
+                  <span class="m-tap" style="flex:1; text-align:center; font-size:13px; font-weight:600; padding:10px 0; border-radius:11px; cursor:pointer; background:#0f1620; border:1px solid #223047; color:#aeb9c9;">{{ c.label }}</span>
+                  </sc-for>
+                </div>
+              </div>
+              <div><label style="display:block; font-size:12px; font-weight:600; color:#9fb0c6; margin-bottom:7px;">Route / trail</label><input value="Lohajung → Bedni Bugyal → Bhagwabasa" style="width:100%; background:#0f1620; border:1px solid #223047; border-radius:13px; padding:14px; color:#e7edf6; font-size:14px; outline:none;"></div>
+              <div style="background:#0c1622; border:1px solid #1d3a5c; border-radius:13px; padding:13px; display:flex; gap:10px;">
+                <span style="width:18px; height:18px; flex-shrink:0; margin-top:1px;">{{ icCpu }}</span>
+                <p style="font-size:12px; color:#9fc6ff; margin:0; line-height:1.5;">AI suggests carrying crampons — snow expected above 4,800 m on the summit push.</p>
+              </div>
+              <button class="m-tap" onClick="{{ goHome }}" style="width:100%; background:linear-gradient(135deg,#388eff,#1f63d6); color:#fff; border:none; border-radius:15px; padding:16px; font-size:16px; font-weight:700; cursor:pointer; transition:transform .15s;">Create Trek</button>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- AI RISK PREDICTION -->
+          <sc-if value="{{ isAi }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div class="m-tap" onClick="{{ goHome }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Home
+            </div>
+            <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:0 0 4px;">AI Risk Prediction</h1>
+            <p style="color:#7c8799; font-size:13px; margin:0 0 18px;">Hampta Pass · live model output</p>
+            <div style="background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(245,158,11,0.03)); border:1px solid rgba(245,158,11,0.35); border-radius:20px; padding:22px; text-align:center; margin-bottom:18px;">
+              <p style="font-size:12px; font-weight:700; letter-spacing:0.1em; color:#caa15a; margin:0 0 8px;">PREDICTED RISK</p>
+              <p class="tw-display" style="color:#f5b53f; font-size:38px; font-weight:800; margin:0; letter-spacing:-0.02em;">CAUTION</p>
+              <div style="display:flex; gap:5px; justify-content:center; margin-top:14px;">
+                <span style="flex:1; max-width:60px; height:6px; border-radius:999px; background:#22c55e;"></span>
+                <span style="flex:1; max-width:60px; height:6px; border-radius:999px; background:#f59e0b;"></span>
+                <span style="flex:1; max-width:60px; height:6px; border-radius:999px; background:#3b4658;"></span>
+                <span style="flex:1; max-width:60px; height:6px; border-radius:999px; background:#3b4658;"></span>
+              </div>
+              <div style="display:flex; gap:5px; justify-content:center; margin-top:6px; font-size:10px; color:#7c8799;">
+                <span style="flex:1; max-width:60px;">Safe</span><span style="flex:1; max-width:60px; color:#f5b53f; font-weight:700;">Caution</span><span style="flex:1; max-width:60px;">High</span><span style="flex:1; max-width:60px;">Critical</span>
+              </div>
+            </div>
+            <p class="tw-display" style="color:#fff; font-size:15px; font-weight:700; margin:0 0 12px;">Contributing Factors</p>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:20px;">
+              <sc-for list="{{ aiFactors }}" as="f" hint-placeholder-count="6">
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:14px; padding:13px 15px; display:flex; align-items:center; gap:12px;">
+                <span style="width:18px; height:18px; flex-shrink:0;">{{ f.icon }}</span>
+                <div style="flex:1;"><p style="color:#dbe6f5; font-size:13px; font-weight:600; margin:0;">{{ f.label }}</p><p style="color:#7c8799; font-size:11px; margin:1px 0 0;">{{ f.value }}</p></div>
+                <span style="font-size:12px; font-weight:700; color:{{ f.color }};">{{ f.score }}</span>
+              </div>
+              </sc-for>
+            </div>
+            <p class="tw-display" style="color:#fff; font-size:15px; font-weight:700; margin:0 0 12px;">Recommendations</p>
+            <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:6px 4px;">
+              <sc-for list="{{ aiRecs }}" as="r" hint-placeholder-count="4">
+              <div style="display:flex; gap:11px; padding:12px 14px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" style="flex-shrink:0; margin-top:1px;"><path d="M20 6 9 17l-5-5"></path></svg>
+                <span style="color:#aeb9c9; font-size:13px; line-height:1.5;">{{ r }}</span>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- NOTIFICATIONS -->
+          <sc-if value="{{ isNotifs }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div class="m-tap" onClick="{{ goHome }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Home
+            </div>
+            <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:0 0 18px;">Notifications</h1>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="5">
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:15px; padding:14px; display:flex; gap:12px;">
+                <span style="width:38px; height:38px; border-radius:11px; background:{{ n.bg }}; display:flex; align-items:center; justify-content:center; padding:9px; flex-shrink:0;">{{ n.icon }}</span>
+                <div style="flex:1;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="color:#fff; font-size:14px; font-weight:600;">{{ n.title }}</span>
+                    <span style="margin-left:auto; font-size:11px; color:#6b7689;">{{ n.time }}</span>
+                  </div>
+                  <p style="color:#8a97ab; font-size:12px; margin:3px 0 0; line-height:1.5;">{{ n.text }}</p>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- EMERGENCY CONTACTS -->
+          <sc-if value="{{ isContacts }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div class="m-tap" onClick="{{ goProfile }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Profile
+            </div>
+            <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:0 0 6px;">Emergency Contacts</h1>
+            <p style="color:#7c8799; font-size:13px; margin:0 0 18px;">Notified automatically when you trigger SOS.</p>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:16px;">
+              <sc-for list="{{ contacts }}" as="c" hint-placeholder-count="3">
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:15px; display:flex; align-items:center; gap:13px;">
+                <div style="width:46px; height:46px; border-radius:50%; background:{{ c.tint }}; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px; flex-shrink:0;">{{ c.initials }}</div>
+                <div style="flex:1; min-width:0;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="color:#fff; font-size:15px; font-weight:600;">{{ c.name }}</span>
+                    <sc-if value="{{ c.primary }}" hint-placeholder-val="{{ false }}"><span style="font-size:9px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(56,142,255,0.18); color:#7fb4ff;">PRIMARY</span></sc-if>
+                  </div>
+                  <p style="color:#8a97ab; font-size:12px; margin:2px 0 0;">{{ c.relation }} · {{ c.phone }}</p>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </div>
+              </sc-for>
+            </div>
+            <button class="m-tap" style="width:100%; background:#0f1620; border:1px dashed #2a3a4f; color:#9fc6ff; border-radius:15px; padding:15px; font-size:14px; font-weight:600; cursor:pointer; transition:transform .15s;">+ Add Emergency Contact</button>
+          </div>
+          </sc-if>
+
+          <!-- SETTINGS -->
+          <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div class="m-tap" onClick="{{ goProfile }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Profile
+            </div>
+            <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:0 0 18px;">Settings</h1>
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <sc-for list="{{ settingsGroups }}" as="g" hint-placeholder-count="3">
+              <div>
+                <p style="font-size:11px; font-weight:700; letter-spacing:0.1em; color:#5b6678; margin:0 0 10px;">{{ g.title }}</p>
+                <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; overflow:hidden;">
+                  <sc-for list="{{ g.rows }}" as="r" hint-placeholder-count="3">
+                  <div style="display:flex; align-items:center; padding:14px 15px; border-bottom:1px solid #141d29;">
+                    <span style="flex:1; color:#dbe6f5; font-size:14px;">{{ r.label }}</span>
+                    <span style="width:44px; height:26px; border-radius:999px; background:{{ r.trackBg }}; position:relative; display:inline-block; flex-shrink:0;">
+                      <span style="position:absolute; top:3px; left:{{ r.knobLeft }}; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .2s;"></span>
+                    </span>
+                  </div>
+                  </sc-for>
+                </div>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+          <!-- ADMIN -->
+          <sc-if value="{{ isAdmin }}" hint-placeholder-val="{{ false }}">
+          <div class="m-screen" style="padding:6px 20px 20px;">
+            <div class="m-tap" onClick="{{ goProfile }}" style="display:inline-flex; align-items:center; gap:6px; color:#8a97ab; font-size:14px; cursor:pointer; margin-bottom:14px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8a97ab" stroke-width="2.4"><path d="m15 18-6-6 6-6"></path></svg> Profile
+            </div>
+            <h1 class="tw-display" style="color:#fff; font-size:23px; font-weight:700; margin:0 0 18px;">Admin Dashboard</h1>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+              <sc-for list="{{ adminStats }}" as="s" hint-placeholder-count="4">
+              <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:16px;">
+                <p style="font-size:12px; color:#7c8799; margin:0 0 6px;">{{ s.label }}</p>
+                <p class="tw-display" style="font-size:26px; font-weight:800; margin:0; color:{{ s.color }};">{{ s.value }}</p>
+              </div>
+              </sc-for>
+            </div>
+            <div style="background:#0d131d; border:1px solid #1a2533; border-radius:16px; padding:18px; margin-bottom:18px;">
+              <p class="tw-display" style="color:#fff; font-size:14px; font-weight:700; margin:0 0 16px;">Active Treks · This Week</p>
+              <div style="display:flex; align-items:flex-end; gap:9px; height:110px;">
+                <sc-for list="{{ adminBars }}" as="b" hint-placeholder-count="7">
+                <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:7px; height:100%; justify-content:flex-end;">
+                  <div style="width:100%; height:{{ b.h }}; background:{{ b.fill }}; border-radius:6px 6px 0 0;"></div>
+                  <span style="font-size:10px; color:#6b7689;">{{ b.day }}</span>
+                </div>
+                </sc-for>
+              </div>
+            </div>
+            <p class="tw-display" style="color:#fff; font-size:15px; font-weight:700; margin:0 0 12px;">Emergency Alerts</p>
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <sc-for list="{{ adminAlerts }}" as="a" hint-placeholder-count="2">
+              <div style="background:{{ a.bg }}; border:1px solid {{ a.border }}; border-radius:14px; padding:13px;">
+                <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                  <span style="width:8px; height:8px; border-radius:50%; background:{{ a.dot }};"></span>
+                  <span style="color:#fff; font-size:13px; font-weight:700;">{{ a.user }}</span>
+                  <span style="margin-left:auto; font-size:11px; color:#6b7689;">{{ a.time }}</span>
+                </div>
+                <p style="color:#aeb9c9; font-size:12px; margin:0; line-height:1.5;">{{ a.text }}</p>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-if>
+
+        </div>
+
+        <!-- bottom tab bar -->
+        <sc-if value="{{ showTabs }}" hint-placeholder-val="{{ false }}">
+        <div style="flex-shrink:0; background:rgba(10,14,20,0.96); backdrop-filter:blur(14px); border-top:1px solid #18222f; padding:9px 14px 26px; display:flex; align-items:flex-end; justify-content:space-between; position:relative;">
+          <sc-for list="{{ tabsLeft }}" as="t" hint-placeholder-count="2">
+          <div class="m-tab m-tap" onClick="{{ t.go }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; color:{{ t.color }};">
+            <span style="width:23px; height:23px; display:flex;">{{ t.icon }}</span>
+            <span style="font-size:10px; font-weight:600;">{{ t.label }}</span>
+          </div>
+          </sc-for>
+          <!-- center SOS -->
+          <div class="m-tap" onClick="{{ goSos }}" style="flex:0 0 auto; margin:0 6px; cursor:pointer;">
+            <div style="width:58px; height:58px; border-radius:50%; background:linear-gradient(135deg,#ef4444,#b91c1c); display:flex; align-items:center; justify-content:center; margin-top:-26px; box-shadow:0 8px 22px rgba(239,68,68,0.4); border:4px solid #0a0e14;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </div>
+          </div>
+          <sc-for list="{{ tabsRight }}" as="t" hint-placeholder-count="2">
+          <div class="m-tab m-tap" onClick="{{ t.go }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; color:{{ t.color }};">
+            <span style="width:23px; height:23px; display:flex;">{{ t.icon }}</span>
+            <span style="font-size:10px; font-weight:600;">{{ t.label }}</span>
+          </div>
+          </sc-for>
+        </div>
+        </sc-if>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:438,&quot;height&quot;:892}}">
+class Component extends DCLogic {
+  state = { screen:'splash', sosActive:false, onboardIdx:0 };
+
+  ic(path, stroke, fill){ const svg = `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="${fill||'none'}" stroke="${stroke||'#5fa0ff'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`; return React.createElement('span',{style:{display:'flex',width:'100%',height:'100%',alignItems:'center',justifyContent:'center'},dangerouslySetInnerHTML:{__html:svg}}); }
+
+  renderVals(){
+    const s = this.state;
+    const go = (sc)=>()=>this.setState({screen:sc});
+    const ic = (p,c,f)=>this.ic(p,c,f);
+    const P = {
+      home:'<rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect>',
+      map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"></path><path d="M9 4v14M15 6v14"></path>',
+      cloud:'<path d="M2 12h2M20 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M12 2v2M5.6 18.4 7 17M17 7l1.4-1.4"></path><circle cx="12" cy="12" r="4"></circle>',
+      user:'<circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a8 8 0 0 1 16 0v1"></path>',
+      pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle>',
+      cpu:'<rect x="5" y="5" width="14" height="14" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>',
+      wind:'<path d="M3 8h11a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h9"></path>',
+      drop:'<path d="M12 2.5 6 11a6 6 0 1 0 12 0z"></path>',
+      snow:'<path d="M12 2v20M4 6l16 12M20 6 4 18M2 12h20"></path>',
+      therm:'<path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"></path>',
+      eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"></path><circle cx="12" cy="12" r="3"></circle>',
+      hospital:'<path d="M12 2 3 7v13h18V7l-9-5z"></path><path d="M12 10v6M9 13h6"></path>',
+      shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>',
+      sun:'<path d="M2 12h2M20 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M12 2v2M5.6 18.4 7 17M17 7l1.4-1.4"></path><circle cx="12" cy="12" r="4"></circle>',
+      alert:'<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>',
+      bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9z"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path>',
+      heart:'<path d="M19 14c1.5-1.5 3-3.4 3-5.5A4.5 4.5 0 0 0 12 5 4.5 4.5 0 0 0 2 8.5c0 2.1 1.5 4 3 5.5l7 7z"></path>',
+      group:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"></path>',
+      gear:'<circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>',
+      route:'<circle cx="6" cy="19" r="3"></circle><circle cx="18" cy="5" r="3"></circle><path d="M6 16V8a4 4 0 0 1 4-4h4"></path>'
+    };
+    const tab = (id,label,icon)=>({ label, go:go(id), icon:ic(icon, s.screen===id?'#5fa0ff':'#5b6678'), color:s.screen===id?'#5fa0ff':'#5b6678' });
+
+    const entry = ['splash','onboarding','login','register'];
+    const tabScreens = ['home','map','weather','sos','profile'];
+    const onb = [
+      {title:'Plan every trek', text:'Build routes, set difficulty and manage your group before you set out.', color:'#388eff', icon:P.route},
+      {title:'AI keeps watch', text:'Live weather, altitude and risk prediction warn you before conditions turn.', color:'#f59e0b', icon:P.cpu},
+      {title:'Rescue, one tap away', text:'Instant SOS shares your location with contacts and the nearest rescue base.', color:'#ef4444', icon:P.alert}
+    ];
+    return {
+      // routing
+      isSplash:s.screen==='splash', isOnboarding:s.screen==='onboarding',
+      isLogin:s.screen==='login', isRegister:s.screen==='register',
+      showEntry: entry.includes(s.screen), inApp: !entry.includes(s.screen),
+      showTabs: tabScreens.includes(s.screen),
+      isHome:s.screen==='home', isMap:s.screen==='map', isWeather:s.screen==='weather', isSos:s.screen==='sos', isProfile:s.screen==='profile',
+      isTrekCreate:s.screen==='trekCreate', isAi:s.screen==='ai', isNotifs:s.screen==='notifs', isContacts:s.screen==='contacts', isSettings:s.screen==='settings', isAdmin:s.screen==='admin',
+      // entry handlers
+      goOnboarding:go('onboarding'), goLogin:go('login'), goRegister:go('register'),
+      onbCurrent: onb[s.onboardIdx], onbIsLast: s.onboardIdx===onb.length-1, onbIdx:s.onboardIdx,
+      onbDots: onb.map((o,i)=>({ w:i===s.onboardIdx?'22px':'7px', bg:i===s.onboardIdx?'#5fa0ff':'#2a3645' })),
+      onbIcon: ic(onb[s.onboardIdx].icon, onb[s.onboardIdx].color),
+      onbNext: ()=> s.onboardIdx<onb.length-1 ? this.setState({onboardIdx:s.onboardIdx+1}) : this.setState({screen:'login'}),
+      onbSkip: go('login'),
+      // app handlers
+      login: ()=>this.setState({screen:'home'}),
+      logout: ()=>this.setState({screen:'login'}),
+      goMap:go('map'), goWeather:go('weather'), goSos:go('sos'), goHome:go('home'),
+      goProfile:go('profile'),
+      goTrekCreate:go('trekCreate'), goAi:go('ai'), goNotifs:go('notifs'), goContacts:go('contacts'), goSettings:go('settings'), goAdmin:go('admin'),
+
+      tabsLeft:[ tab('home','Home',P.home), tab('map','Track',P.map) ],
+      tabsRight:[ tab('weather','Weather',P.cloud), tab('profile','Profile',P.user) ],
+
+      icSun:ic(P.sun,'#f5c850'), icSunBig:ic(P.sun,'#f5c850'), icCpu:ic(P.cpu,'#f5b53f'), icPin:ic(P.pin,'#fca5a5'),
+      icHospital:ic(P.hospital,'#fca5a5'), icShield:ic(P.shield,'#5fa0ff'),
+
+      quickActions:[
+        {label:'New Trek', go:go('trekCreate'), bg:'rgba(56,142,255,0.14)', icon:ic(P.route,'#5fa0ff')},
+        {label:'AI Risk', go:go('ai'), bg:'rgba(245,158,11,0.14)', icon:ic(P.cpu,'#f5b53f')},
+        {label:'Alerts', go:go('notifs'), bg:'rgba(168,85,247,0.14)', icon:ic(P.bell,'#c084fc')},
+        {label:'Nearby', go:go('map'), bg:'rgba(34,197,94,0.14)', icon:ic(P.pin,'#4ade80')}
+      ],
+
+      trackStats:[
+        {label:'ALTITUDE', value:'3,810 m'}, {label:'SPEED', value:'2.4 km/h'}, {label:'DISTANCE', value:'16 km'},
+        {label:'ASCENT', value:'+1,410 m'}, {label:'TIME', value:'4h 12m'}, {label:'CALORIES', value:'1,840'}
+      ],
+
+      wxMetrics:[
+        {label:'Humidity', value:'68%', icon:ic(P.drop,'#5fa0ff')},
+        {label:'Wind', value:'42 km/h', icon:ic(P.wind,'#5fa0ff')},
+        {label:'Rain prob.', value:'30%', icon:ic(P.drop,'#5fa0ff')},
+        {label:'Snowfall', value:'14 cm', icon:ic(P.snow,'#9fc6ff')},
+        {label:'Pressure', value:'642 hPa', icon:ic(P.therm,'#5fa0ff')},
+        {label:'Visibility', value:'1.2 km', icon:ic(P.eye,'#5fa0ff')}
+      ],
+      wxAlerts:[
+        {title:'Snowstorm Warning', level:'HIGH', text:'Heavy snowfall + 58 km/h winds Thursday. Hold position at camp; avoid the pass.', icon:ic(P.snow,'#fca5a5'), bg:'rgba(239,68,68,0.08)', border:'rgba(239,68,68,0.3)', titleColor:'#fca5a5', tagBg:'rgba(239,68,68,0.2)', tagColor:'#fca5a5'},
+        {title:'High Wind Advisory', level:'MED', text:'Sustained winds above 40 km/h on exposed ridges after 2 PM. Secure tents.', icon:ic(P.wind,'#f5b53f'), bg:'rgba(245,158,11,0.08)', border:'rgba(245,158,11,0.3)', titleColor:'#f5b53f', tagBg:'rgba(245,158,11,0.2)', tagColor:'#f5b53f'}
+      ],
+
+      // SOS
+      triggerSos: ()=>this.setState({sosActive:!s.sosActive}),
+      sosActive:s.sosActive,
+      sosBg: s.sosActive?'linear-gradient(180deg,#1f0909,#0a0e14)':'#0a0e14',
+      sosStateLabel: s.sosActive?'● BROADCASTING — HELP IS COMING':'EMERGENCY READY',
+      sosLabelColor: s.sosActive?'#fff':'#fca5a5',
+      sosHeadline: s.sosActive?'Your live location is being shared':'Tap SOS in an emergency',
+      sosBtnText: s.sosActive?'CANCEL':'SOS',
+      sosBtnBg: s.sosActive?'linear-gradient(135deg,#7f1d1d,#991b1b)':'linear-gradient(135deg,#ef4444,#b91c1c)',
+      sosAnim: s.sosActive?'mPulseRed 1.3s infinite':'mPulseRed 2.6s infinite',
+      sosHelp: s.sosActive?'Rescue team, emergency contacts and nearest base notified with your GPS, altitude and medical profile.':'Sends your GPS, altitude and medical profile to rescue team and emergency contacts via push, SMS and email.',
+
+      profileRows:[
+        {label:'Emergency Contacts', go:go('contacts'), bg:'rgba(239,68,68,0.14)', icon:ic(P.heart,'#fca5a5')},
+        {label:'AI Risk Prediction', go:go('ai'), bg:'rgba(245,158,11,0.14)', icon:ic(P.cpu,'#f5b53f')},
+        {label:'Notifications', go:go('notifs'), bg:'rgba(56,142,255,0.14)', icon:ic(P.bell,'#5fa0ff')},
+        {label:'Admin Dashboard', go:go('admin'), bg:'rgba(168,85,247,0.14)', icon:ic(P.shield,'#c084fc')},
+        {label:'Settings', go:go('settings'), bg:'rgba(124,135,153,0.14)', icon:ic(P.gear,'#aeb9c9')}
+      ],
+
+      // Trek creation
+      difficultyChips:[
+        {label:'Easy', active:false}, {label:'Moderate', active:true}, {label:'Hard', active:false}, {label:'Expert', active:false}
+      ],
+
+      // AI Risk Prediction
+      aiFactors:[
+        {label:'Weather', value:'Snow + wind', score:'High', color:'#fca5a5', icon:ic(P.snow,'#fca5a5')},
+        {label:'Altitude', value:'4,270 m pass', score:'Med', color:'#f5b53f', icon:ic(P.therm,'#f5b53f')},
+        {label:'Route difficulty', value:'Moderate', score:'Med', color:'#f5b53f', icon:ic(P.route,'#f5b53f')},
+        {label:'Wind speed', value:'42 km/h', score:'High', color:'#fca5a5', icon:ic(P.wind,'#fca5a5')},
+        {label:'Experience', value:'Experienced', score:'Low', color:'#7fe0a0', icon:ic(P.user,'#7fe0a0')},
+        {label:'Network', value:'Weak signal', score:'Med', color:'#f5b53f', icon:ic(P.cpu,'#f5b53f')}
+      ],
+      aiRecs:[
+        'Delay the pass crossing until Friday\u2019s clear window.',
+        'Keep the group within 50 m and roped near exposed ridges.',
+        'Carry crampons and pre-warm extremities before 4 PM.',
+        'Pre-download offline maps \u2014 signal drops above Balu Ka Ghera.'
+      ],
+
+      // Notifications
+      notifs:[
+        {title:'Snowstorm warning', text:'Heavy snowfall expected Thursday at Hampta Pass.', time:'12m', dot:'#ef4444', bg:'rgba(239,68,68,0.14)', icon:ic(P.snow,'#fca5a5')},
+        {title:'Route deviation', text:'You drifted 180 m off the planned trail. Re-route?', time:'1h', dot:'#f59e0b', bg:'rgba(245,158,11,0.14)', icon:ic(P.route,'#f5b53f')},
+        {title:'AI risk raised to Medium', text:'Wind and altitude flagged on your current leg.', time:'2h', dot:'#f59e0b', bg:'rgba(245,158,11,0.14)', icon:ic(P.cpu,'#f5b53f')},
+        {title:'Trek reminder', text:'Roopkund Trek starts in 3 days. Review your gear list.', time:'1d', dot:'#388eff', bg:'rgba(56,142,255,0.14)', icon:ic(P.bell,'#5fa0ff')},
+        {title:'Priya viewed your location', text:'Your live location was shared successfully.', time:'1d', dot:'#22c55e', bg:'rgba(34,197,94,0.14)', icon:ic(P.pin,'#4ade80')}
+      ],
+
+      // Emergency contacts
+      contacts:[
+        {initials:'PM', name:'Priya Mehta', relation:'Spouse', phone:'+91 98201 22014', tint:'linear-gradient(135deg,#e8702a,#c25316)', primary:true},
+        {initials:'RK', name:'Rohan Kapoor', relation:'Trek Lead', phone:'+91 99876 51200', tint:'linear-gradient(135deg,#388eff,#1f63d6)', primary:false},
+        {initials:'HR', name:'Himachal Rescue', relation:'Rescue Base \u00b7 Manali', phone:'+91 1902 250100', tint:'linear-gradient(135deg,#22c55e,#15803d)', primary:false}
+      ],
+
+      // Settings
+      settingsGroups:(()=>{ const tog=(label,on)=>({label, on, trackBg:on?'#388eff':'#2a3645', knobLeft:on?'21px':'3px'}); return [
+        {title:'TRACKING', rows:[ tog('Background location',true), tog('Live location sharing',true), tog('Offline maps',false) ]},
+        {title:'ALERTS', rows:[ tog('Weather push alerts',true), tog('Route deviation alerts',true), tog('SOS auto-trigger on fall',false) ]},
+        {title:'APP', rows:[ tog('Dark mode',true), tog('Biometric unlock',true) ]}
+      ]; })(),
+
+      // Admin (mobile)
+      adminStats:[
+        {label:'Users', value:'1,284', color:'#5fa0ff'},
+        {label:'Active treks', value:'142', color:'#4ade80'},
+        {label:'Open SOS', value:'2', color:'#fca5a5'},
+        {label:'Avg score', value:'81', color:'#f5b53f'}
+      ],
+      adminBars:[
+        {day:'M',h:'45%',fill:'#1f4a7d'},{day:'T',h:'62%',fill:'#1f4a7d'},{day:'W',h:'78%',fill:'#2d6bb5'},
+        {day:'T',h:'55%',fill:'#1f4a7d'},{day:'F',h:'88%',fill:'#388eff'},{day:'S',h:'100%',fill:'#5fa0ff'},{day:'S',h:'72%',fill:'#2d6bb5'}
+      ],
+      adminAlerts:[
+        {user:'Dev Rao', time:'2m', text:'SOS triggered near Brahmatal ridge \u00b7 rescue dispatched', dot:'#ef4444', bg:'rgba(239,68,68,0.08)', border:'rgba(239,68,68,0.3)'},
+        {user:'Sneha Nair', time:'1h', text:'Entered high-risk weather zone \u00b7 snowstorm advisory', dot:'#f59e0b', bg:'rgba(245,158,11,0.08)', border:'rgba(245,158,11,0.3)'}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

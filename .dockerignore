@@ -1,0 +1,11 @@
+node_modules
+dist
+dev-dist
+backend/node_modules
+backend/dist
+.git
+.DS_Store
+*.log
+chats
+project
+TrekWatchMobiledist

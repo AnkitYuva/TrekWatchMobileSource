@@ -1,0 +1,439 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  TREK_LEAD
+  ADMIN
+}
+
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+  APPLE
+}
+
+enum Difficulty {
+  EASY
+  MODERATE
+  HARD
+  EXPERT
+}
+
+enum SosStatus {
+  ACTIVE
+  RESOLVED
+  CANCELLED
+}
+
+enum TrackingStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ABANDONED
+}
+
+enum HazardKind {
+  WEATHER
+  WILDLIFE
+  LANDSLIDE
+  TRAIL
+  OTHER
+}
+
+model User {
+  id            String       @id @default(uuid())
+  email         String       @unique
+  passwordHash  String?
+  provider      AuthProvider @default(EMAIL)
+  providerId    String?
+  role          Role         @default(USER)
+  emailVerified Boolean      @default(false)
+  isActive      Boolean      @default(true)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  profile           Profile?
+  medicalProfile    MedicalProfile?
+  emergencyContacts EmergencyContact[]
+  trackingSessions  TrackingSession[]
+  sosAlerts         SosAlert[]
+  hazardReports    HazardReport[]
+  wildlifeReports  WildlifeReport[]
+  notifications    Notification[]
+  achievements     Achievement[]
+  refreshTokens    RefreshToken[]
+  auditLogs        AuditLog[]
+  riskAssessments  AiRiskAssessment[]
+  reviews          Review[]
+  deviceTokens     DeviceToken[]
+  hazardVotes      HazardVote[]
+  groupMemberships GroupMember[]
+  chatMessages     ChatMessage[]
+  aiChats          AiChatSession[]
+
+  @@index([email])
+  @@index([providerId])
+}
+
+model Profile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  name        String
+  initials    String
+  avatarUrl   String?
+  bio         String?
+  phone       String?
+  bloodGroup  String?
+  experience  String   @default("Beginner")
+  homeState   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model MedicalProfile {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  allergies     String[]
+  medications   String[]
+  conditions    String[]
+  insurance     String?
+  doctorPhone   String?
+  notes         String?
+  updatedAt     DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmergencyContact {
+  id        String   @id @default(uuid())
+  userId    String
+  name      String
+  phone     String
+  relation  String
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Trek {
+  id              String     @id @default(uuid())
+  slug            String     @unique
+  name            String
+  region          String
+  state           String
+  difficulty      Difficulty
+  maxAltitude     Int
+  distanceKm      Float
+  durationDays    String
+  bestSeason      String
+  basecampLat     Float
+  basecampLng     Float
+  summitLat       Float
+  summitLng       Float
+  nearestCity     String
+  nearestCityLat  Float
+  nearestCityLng  Float
+  emoji           String
+  color           String
+  gradient        String
+  overview        String
+  route           String[]
+  prerequisites   String[]
+  essentialGear   String[]
+  fitnessLevel    String
+  permits         String
+  highlights      String[]
+  warnings        String[]
+  active          Boolean    @default(true)
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  trackingSessions TrackingSession[]
+  riskAssessments  AiRiskAssessment[]
+  hazardReports    HazardReport[]
+  wildlifeReports  WildlifeReport[]
+  reviews          Review[]
+  groups           TrekGroup[]
+
+  @@index([state])
+  @@index([difficulty])
+}
+
+model TrackingSession {
+  id          String         @id @default(uuid())
+  userId      String
+  trekId      String?
+  startedAt   DateTime       @default(now())
+  endedAt     DateTime?
+  status      TrackingStatus @default(ACTIVE)
+  distanceM   Float          @default(0)
+  durationS   Int            @default(0)
+  maxAltM     Float?
+  avgSpeedKmh Float?
+
+  user    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trek    Trek?     @relation(fields: [trekId], references: [id], onDelete: SetNull)
+  gpsLogs GpsLog[]
+  sosAlerts SosAlert[]
+
+  @@index([userId, status])
+}
+
+model GpsLog {
+  id         String   @id @default(uuid())
+  sessionId  String
+  lat        Float
+  lng        Float
+  altitude   Float?
+  speed      Float?
+  heading    Float?
+  accuracy   Float?
+  recordedAt DateTime @default(now())
+
+  session TrackingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, recordedAt])
+}
+
+model SosAlert {
+  id            String     @id @default(uuid())
+  userId        String
+  sessionId     String?
+  lat           Float
+  lng           Float
+  status        SosStatus  @default(ACTIVE)
+  message       String?
+  triggeredAt   DateTime   @default(now())
+  resolvedAt    DateTime?
+  notifiedCount Int        @default(0)
+
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  session TrackingSession?  @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  @@index([status])
+  @@index([userId])
+}
+
+model HazardReport {
+  id          String     @id @default(uuid())
+  userId      String
+  trekId      String?
+  kind        HazardKind
+  lat         Float
+  lng         Float
+  description String
+  verified    Boolean    @default(false)
+  upvotes     Int        @default(0)
+  downvotes   Int        @default(0)
+  createdAt   DateTime   @default(now())
+
+  user  User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trek  Trek?        @relation(fields: [trekId], references: [id], onDelete: SetNull)
+  votes HazardVote[]
+
+  @@index([trekId])
+  @@index([kind])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  body      String
+  category  String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read])
+}
+
+model Achievement {
+  id        String   @id @default(uuid())
+  userId    String
+  key       String
+  label     String
+  earnedAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, key])
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  userAgent String?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  action     String
+  resource   String?
+  metadata   Json?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([action])
+  @@index([userId])
+}
+
+model AiRiskAssessment {
+  id              String   @id @default(uuid())
+  userId          String
+  trekId          String?
+  inputSnapshot   Json
+  riskScore       Int
+  safetyScore     Int
+  level           String
+  factors         Json
+  recommendations String[]
+  model           String
+  createdAt       DateTime @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trek Trek? @relation(fields: [trekId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+}
+
+model Review {
+  id        String   @id @default(uuid())
+  userId    String
+  trekId    String
+  rating    Int
+  body      String?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trek Trek @relation(fields: [trekId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, trekId])
+  @@index([trekId])
+}
+
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  platform  String
+  createdAt DateTime @default(now())
+  lastSeen  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model HazardVote {
+  id        String   @id @default(uuid())
+  hazardId  String
+  userId    String
+  upvote    Boolean
+  createdAt DateTime @default(now())
+
+  hazard HazardReport @relation(fields: [hazardId], references: [id], onDelete: Cascade)
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([hazardId, userId])
+}
+
+model WildlifeReport {
+  id          String   @id @default(uuid())
+  userId      String
+  trekId      String?
+  species     String
+  lat         Float
+  lng         Float
+  description String?
+  spottedAt   DateTime @default(now())
+  verified    Boolean  @default(false)
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trek Trek? @relation(fields: [trekId], references: [id], onDelete: SetNull)
+
+  @@index([trekId])
+  @@index([species])
+}
+
+model TrekGroup {
+  id        String   @id @default(uuid())
+  name      String
+  trekId    String?
+  leaderId  String
+  inviteCode String  @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  trek    Trek?         @relation(fields: [trekId], references: [id], onDelete: SetNull)
+  members GroupMember[]
+  chat    ChatMessage[]
+
+  @@index([leaderId])
+}
+
+model GroupMember {
+  id       String   @id @default(uuid())
+  groupId  String
+  userId   String
+  joinedAt DateTime @default(now())
+  role     String   @default("member")
+
+  group TrekGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, userId])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  groupId   String
+  userId    String
+  body      String
+  createdAt DateTime @default(now())
+
+  group TrekGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([groupId, createdAt])
+}
+
+model AiChatSession {
+  id        String   @id @default(uuid())
+  userId    String
+  topic     String   @default("companion")
+  messages  Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, topic])
+}
